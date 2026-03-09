@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulut Airlines | Compra tu próximo destino</title>
+    <meta name="description" content="Bulut Airlines - Aerolínea internacional con los mejores destinos y ofertas. Reserva tu vuelo hoy mismo.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 1. Barra de Seguridad -->
+    <div class="security-banner">
+        <div class="container container--flex">
+            <div class="security-content">
+                <i data-lucide="alert-triangle" class="icon-small"></i>
+                <p>Protégete del fraude. Si alguien te contacta por WhatsApp o teléfono solicitando datos personales o bancarios, no los compartas. <a href="#">Conoce nuestros canales oficiales</a></p>
+            </div>
+            <div class="security-actions">
+                <div class="language-selector dropdown">
+                    <button class="dropdown-trigger">Español <i data-lucide="chevron-down" class="icon-tiny"></i></button>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" data-lang="es">Español</a></li>
+                        <li><a href="#" data-lang="en">English</a></li>
+                        <li><a href="#" data-lang="it">Italiano</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Navbar -->
+    <header class="navbar" id="main-nav">
+        <div class="container container--flex">
+            <div class="nav-left">
+                <a href="/" class="logo">
+                     <img src="https://res.cloudinary.com/dipfoimic/image/upload/v1773022084/Bulut_A_1_xjqs13.png" alt="Bulut Airlines Logo">
+                </a>
+            </div>
+            <nav class="nav-center">
+                <ul class="nav-menu">
+                    <li><a href="#reservar">Reservar</a></li>
+                    <li><a href="#ofertas">Ofertas y destinos</a></li>
+                    <li><a href="#tu-reserva">Tu reserva</a></li>
+                    <li><a href="#" class="btn-checkin">Check-in</a></li>
+                    <li><a href="#ayuda">Información y ayuda</a></li>
+                    <li><a href="#lifemiles" class="nav-extra">Lifemiles</a></li>
+                </ul>
+            </nav>
+            <div class="nav-right">
+                <button class="nav-icon-btn" aria-label="Chat"><i data-lucide="message-square"></i></button>
+                <div class="currency-selector">USD</div>
+                <button class="nav-icon-btn profile-btn" aria-label="Mi Cuenta"><i data-lucide="user"></i></button>
+                <button class="mobile-toggle" id="mobile-menu-btn"><i data-lucide="menu"></i></button> 
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 4. Hero Section -->
+        <section class="hero">
+            <div class="hero-image-overlay"></div>
+            <div class="hero-container container">
+                <div class="hero-banner-card">
+                    <h2>Compra tu próximo destino</h2>
+                    <p>Encuentra las mejores tarifas y servicios para tu viaje internacional con Bulut Airlines.</p>
+                    <button class="btn btn-primary">Reservar ahora</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Buscador de vuelos (Floating) -->
+        <section class="flight-search">
+            <div class="container">
+                <div class="search-card">
+                    <div class="search-tabs">
+                        <div class="search-type">
+                            <button class="tab-btn active" data-search-type="round-trip">Ida y vuelta</button>
+                            <button class="tab-btn" data-search-type="one-way">Solo ida</button>
+                        </div>
+                        <div class="search-options">
+                            <label class="custom-checkbox">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Pagar con créditos
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Comprar con millas
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="search-fields">
+                        <div class="field-group">
+                            <label><i data-lucide="map-pin"></i> Origen</label>
+                            <input type="text" placeholder="¿De dónde sales?">
+                        </div>
+                        <div class="field-group">
+                            <label><i data-lucide="map-pin"></i> Destino</label>
+                            <input type="text" placeholder="¿A dónde vas?">
+                        </div>
+                        <div class="field-group">
+                            <label><i data-lucide="calendar"></i> Fecha ida</label>
+                            <input type="text" placeholder="Seleccionar">
+                        </div>
+                        <div class="field-group" id="return-date-group">
+                            <label><i data-lucide="calendar"></i> Fecha regreso</label>
+                            <input type="text" placeholder="Seleccionar">
+                        </div>
+                        <div class="field-group">
+                            <label><i data-lucide="users"></i> Pasajeros</label>
+                            <input type="text" placeholder="1 Pasajero">
+                        </div>
+                        <div class="field-group field-group--btn">
+                            <button class="btn-search">Buscar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Sección Ofertas -->
+        <section class="offers-section" id="ofertas">
+            <div class="container">
+                <div class="section-header">
+                    <h3>Grandes ofertas para volar</h3>
+                    <p>Descubre destinos increíbles a precios preferenciales.</p>
+                </div>
+                <div class="grid grid--offers">
+                    <!-- Tarjetas de destinos -->
+                    <div class="offer-card">
+                        <div class="offer-image" style="background-image: url('https://res.cloudinary.com/dipfoimic/image/upload/v1773022591/pexels-pixabay-532263_ksoo2c.jpg');"></div>
+                        <div class="offer-body">
+                            <h4>Roma, Italia</h4>
+                            <p class="price-from">Desde</p>
+                            <p class="price">USD 650*</p>
+                            <button class="btn-outline">Ver oferta</button>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-image" style="background-image: url('https://res.cloudinary.com/dipfoimic/image/upload/v1773022591/pexels-bluerhinomedia-5903965_qdz8ej.jpg');"></div>
+                        <div class="offer-body">
+                            <h4>Miami, USA</h4>
+                            <p class="price-from">Desde</p>
+                            <p class="price">USD 299*</p>
+                            <button class="btn-outline">Ver oferta</button>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-image" style="background-image: url('https://res.cloudinary.com/dipfoimic/image/upload/v1773022591/pexels-emre-bilgic-612391750-36289661_lxtocg.jpg');"></div>
+                        <div class="offer-body">
+                            <h4>Barcelona, España</h4>
+                            <p class="price-from">Desde</p>
+                            <p class="price">USD 580*</p>
+                            <button class="btn-outline">Ver oferta</button>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-image" style="background-image: url('https://res.cloudinary.com/dipfoimic/image/upload/v1773022591/pexels-alexazabache-3727254_swj0xz.jpg');"></div>
+                        <div class="offer-body">
+                            <h4>París, Francia</h4>
+                            <p class="price-from">Desde</p>
+                            <p class="price">USD 620*</p>
+                            <button class="btn-outline">Ver oferta</button>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-image" style="background-image: url('https://res.cloudinary.com/dipfoimic/image/upload/v1773022865/pexels-ben-mack-5707602_vlhqsc.jpg');"></div>
+                        <div class="offer-body">
+                            <h4>Sídney, Australia</h4>
+                            <p class="price-from">Desde</p>
+                            <p class="price">USD 1,200*</p>
+                            <button class="btn-outline">Ver oferta</button>
+                        </div>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-image" style="background-image: url('https://res.cloudinary.com/dipfoimic/image/upload/v1773022930/pexels-akbayfly-2158699886-36411080_o29chr.jpg');"></div>
+                        <div class="offer-body">
+                            <h4>Estambul, Turquía</h4>
+                            <p class="price-from">Desde</p>
+                            <p class="price">USD 540*</p>
+                            <button class="btn-outline">Ver oferta</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Prepárate para viajar -->
+        <section class="prep-section">
+            <div class="container">
+                <div class="section-header">
+                    <h3>Prepárate para viajar</h3>
+                    <p>Todo lo que necesitas saber antes de tu vuelo.</p>
+                </div>
+                <div class="grid grid--prep">
+                    <div class="prep-card">
+                        <div class="prep-icon"><i data-lucide="briefcase"></i></div>
+                        <h5>Equipaje</h5>
+                        <p>Consulta nuestras políticas de maletas de mano y bodega según tu clase.</p>
+                    </div>
+                    <div class="prep-card">
+                        <div class="prep-icon"><i data-lucide="check-circle-2"></i></div>
+                        <h5>Check-in online</h5>
+                        <p>Ahorra tiempo y realiza tu registro digital desde 24 horas antes.</p>
+                    </div>
+                    <div class="prep-card">
+                        <div class="prep-icon"><i data-lucide="shield-check"></i></div>
+                        <h5>Requisitos de viaje</h5>
+                        <p>Infórmate sobre las medidas sanitarias y restricciones de cada país.</p>
+                    </div>
+                    <div class="prep-card">
+                        <div class="prep-icon"><i data-lucide="file-text"></i></div>
+                        <h5>Documentación</h5>
+                        <p>Verifica visados, pasaportes y permisos necesarios para tu destino.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Información de interés -->
+        <section class="interest-section">
+            <div class="container">
+                <div class="section-header">
+                    <h3>Información de interés</h3>
+                </div>
+                <div class="grid grid--interest">
+                    <article class="interest-card">
+                        <img src="https://plus.unsplash.com/premium_photo-1661919589683-f11880119fb7?q=80&w=2070&auto=format&fit=crop" alt="Lifemiles">
+                        <div class="interest-body">
+                            <h5>Acumula Lifemiles</h5>
+                            <p>Convierte cada vuelo en oportunidades para viajar más y mejor.</p>
+                            <a href="#" class="btn-link">Leer más</a>
+                        </div>
+                    </article>
+                    <article class="interest-card">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2069&auto=format&fit=crop" alt="Sostenibilidad">
+                        <div class="interest-body">
+                            <h5>Bulut Sostenible</h5>
+                            <p>Conoce nuestras iniciativas para reducir la huella de carbono.</p>
+                            <a href="#" class="btn-link">Leer más</a>
+                        </div>
+                    </article>
+                    <article class="interest-card">
+                        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2070&auto=format&fit=crop" alt="Eventos">
+                        <div class="interest-body">
+                            <h5>Próximos eventos</h5>
+                            <p>Mantente al día con las nuevas rutas y alianzas globales.</p>
+                            <a href="#" class="btn-link">Leer más</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Complementa tu viaje -->
+        <section class="complement-section">
+            <div class="container">
+                <div class="section-header">
+                    <h3>Complementa tu viaje</h3>
+                </div>
+                <div class="grid grid--complement">
+                    <div class="complement-card">
+                        <i data-lucide="hotel"></i>
+                        <h5>Hoteles</h5>
+                        <p>Reserva los mejores alojamientos con tarifas exclusivas.</p>
+                        <button class="btn-text">Explorar</button>
+                    </div>
+                    <div class="complement-card">
+                        <i data-lucide="car"></i>
+                        <h5>Autos</h5>
+                        <p>Alquila un vehículo para moverte con total libertad.</p>
+                        <button class="btn-text">Explorar</button>
+                    </div>
+                    <div class="complement-card">
+                        <i data-lucide="heart-pulse"></i>
+                        <h5>Seguro de viaje</h5>
+                        <p>Viaja protegido ante cualquier imprevisto médico o logística.</p>
+                        <button class="btn-text">Explorar</button>
+                    </div>
+                    <div class="complement-card">
+                        <i data-lucide="ticket"></i>
+                        <h5>Experiencias</h5>
+                        <p>Tours, traslados y actividades en tu lugar de destino.</p>
+                        <button class="btn-text">Explorar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Chatbot Flotante -->
+    <div class="chatbot">
+        <button class="chatbot-trigger" id="chatbot-btn">
+            <i data-lucide="message-circle"></i>
+        </button>
+        <div class="chatbot-panel" id="chatbot-panel">
+            <div class="chatbot-header">
+                <div class="chatbot-status">
+                    <span class="online-dot"></span>
+                    <p>Bulut Assistant</p>
+                </div>
+                <button class="chatbot-close" id="chatbot-close"><i data-lucide="x"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message assistant">
+                    <p>Hola 👋 ¿En qué puedo ayudarte con tu viaje?</p>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input-field" placeholder="Escribe tu mensaje...">
+                <button id="chatbot-send"><i data-lucide="send"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h6>Sobre la aerolínea</h6>
+                    <ul>
+                        <li><a href="#">Historia</a></li>
+                        <li><a href="#">Sostenibilidad</a></li>
+                        <li><a href="#">Trabaja con nosotros</a></li>
+                        <li><a href="#">Prensa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h6>Atención al cliente</h6>
+                    <ul>
+                        <li><a href="#">Centro de ayuda</a></li>
+                        <li><a href="#">Preguntas frecuentes</a></li>
+                        <li><a href="#">Canales oficiales</a></li>
+                        <li><a href="#">Contáctanos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h6>Programas de fidelidad</h6>
+                    <ul>
+                        <li><a href="#">Lifemiles</a></li>
+                        <li><a href="#">Bulut Business</a></li>
+                        <li><a href="#">Niveles Elites</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h6>Síguenos</h6>
+                    <div class="social-links">
+                        <a href="#"><i data-lucide="facebook"></i></a>
+                        <a href="#"><i data-lucide="instagram"></i></a>
+                        <a href="#"><i data-lucide="twitter"></i></a>
+                        <a href="#"><i data-lucide="youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <a href="#">Política de privacidad</a>
+                    <a href="#">Términos y condiciones</a>
+                </div>
+                <p class="copyright">&copy; 2026 Bulut Airlines. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
